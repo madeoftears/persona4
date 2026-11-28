@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persona 4 Golden — Investigation Team Database</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="smpte-bars"></div>
+    
+    <header class="main-header">
+        <div class="header-glitch">
+            <h1 class="site-title">
+                <span class="glitch-layer" data-text="PERSONA 4">PERSONA 4</span>
+                <span class="golden">GOLDEN</span>
+            </h1>
+        </div>
+        <nav class="main-nav">
+            <a href="#story" class="nav-link"><i data-lucide="tv"></i>История</a>
+            <a href="#team" class="nav-link"><i data-lucide="users"></i>Investigation Team</a>
+            <a href="#weather" class="nav-link"><i data-lucide="cloud-fog"></i>Погода</a>
+            <a href="#quiz" class="nav-link"><i data-lucide="sparkles"></i>Тест</a>
+            <a href="#timeline" class="nav-link"><i data-lucide="calendar"></i>Релизы</a>
+        </nav>
+    </header>
+
+    <section id="story" class="story-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Тайна Инабы</h2>
+                <div class="tv-frame"></div>
+            </div>
+            
+            <div class="story-grid">
+                <div class="story-card">
+                    <div class="card-icon"><i data-lucide="train"></i></div>
+                    <h3>Переезд в Инабу</h3>
+                    <p>Весна 2011 года. Ю Наруками переезжает из большого города в тихий сельский Инабу на целый год, чтобы жить у дяди-детектива Рёотаро Додзимы, пока родители работают за границей. Спокойная провинциальная жизнь скоро обернётся чередой мистических убийств.</p>
+                </div>
+                
+                <div class="story-card">
+                    <div class="card-icon"><i data-lucide="tv-2"></i></div>
+                    <h3>Полуночный канал</h3>
+                    <p>Городская легенда гласит: включи выключенный телевизор ровно в полночь в дождливую ночь — и увидишь своё истинное «я». Но реальность оказывается куда страшнее: люди, появляющиеся на экране, вскоре находятся мертвыми, повешенными на антеннах и столбах.</p>
+                </div>
+                
+                <div class="story-card">
+                    <div class="card-icon"><i data-lucide="cloudy"></i></div>
+                    <h3>Телевизионный мир</h3>
+                    <p>Ю и его друзья обнаруживают, что могут проникать внутрь телевизоров в странный мир, укутанный жёлтым туманом. Там царят искажённые желания — и именно туда неизвестный убийца сбрасывает жертв. В густые туманные дни жертвы, не принявшие свою Тень, погибают.</p>
+                </div>
+                
+                <div class="story-card">
+                    <div class="card-icon"><i data-lucide="swords"></i></div>
+                    <h3>Сила Персоны</h3>
+                    <p>Пробудив в себе силу Персоны — воплощение внутренней истины — Investigation Team сражается с Тенями, спасает жертв до наступления тумана и раскрывает истинную суть серийных убийств, замешанных на человеческих слухах, ложных идеалах и подавленных желаниях.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="team" class="team-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Investigation Team</h2>
+                <div class="tv-frame"></div>
+            </div>
+            
+            <div class="tarot-grid">
+                <div class="tarot-card" data-member="0">
+                    <div class="tarot-border">
+                        <div class="tarot-content">
+                            <div class="arcana-badge">00 • THE FOOL</div>
+                            <h3 class="member-name">Ю Наруками</h3>
+                            <div class="persona-toggle">
+                                <button class="persona-btn active" data-form="initial">初期</button>
+                                <button class="persona-btn" data-form="evolved">覚醒</button>
+                            </div>
+                            <div class="persona-display">
+                                <div class="persona-name initial active">Идзанаги</div>
+                                <div class="persona-name evolved">Идзанаги-но-Оками</div>
+                            </div>
+                            <p class="member-desc">Лидер и носитель Дикой Карты, способный использовать множество Персон. Спокойный переводной студент, вокруг которого собирается Investigation Team.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tarot-card" data-member="1">
+                    <div class="tarot-border">
+                        <div class="tarot-content">
+                            <div class="arcana-badge">I • THE MAGICIAN</div>
+                            <h3 class="member-name">Ёсукэ Ханамура</h3>
+                            <div class="persona-toggle">
+                                <button class="persona-btn active" data-form="initial">初期</button>
+                                <button class="persona-btn" data-form="evolved">覚醒</button>
+                            </div>
+                            <div class="persona-display">
+                                <div class="persona-name initial active">Дзирайя</div>
+                                <div class="persona-name evolved">Сусаноо</div>
+                            </div>
+                            <p class="member-desc">Сын владельца сети магазинов Junes, первый соратник Ю. Ловкий боец с двумя кинжалами, владеет ветром и исцелением.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tarot-card" data-member="2">
+                    <div class="tarot-border">
+                        <div class="tarot-content">
+                            <div class="arcana-badge">II • THE PRIESTESS</div>
+                            <h3 class="member-name">Юкико Амаги</h3>
+                            <div class="persona-toggle">
+                                <button class="persona-btn active" data-form="initial">初期</button>
+                                <button class="persona-btn" data-form="evolved">覚醒</button>
+                            </div>
+                            <div class="persona-display">
+                                <div class="persona-name initial active">Конохана Сакуя</div>
+                                <div class="persona-name evolved">Аматэрасу</div>
+                            </div>
+                            <p class="member-desc">Наследница традиционной гостиницы Amagi Inn. Элегантный маг огня с веером, обладает мощными заклинаниями и исцелением.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tarot-card" data-member="3">
+                    <div class="tarot-border">
+                        <div class="tarot-content">
+                            <div class="arcana-badge">VII • THE CHARIOT</div>
+                            <h3 class="member-name">Тиэ Сатонака</h3>
+                            <div class="persona-toggle">
+                                <button class="persona-btn active" data-form="initial">初期</button>
+                                <button class="persona-btn" data-form="evolved">覚醒</button>
+                            </div>
+                            <div class="persona-display">
+                                <div class="persona-name initial active">Томоэ</div>
+                                <div class="persona-name evolved">Судзука Гонгэн</div>
+                            </div>
+                            <p class="member-desc">Энергичный мастер кунг-фу и лучшая подруга Юкико. Использует физические атаки и огненную магию, невероятно быстра и вынослива.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tarot-card" data-member="4">
+                    <div class="tarot-border">
+                        <div class="tarot-content">
+                            <div class="arcana-badge">IV • THE EMPEROR</div>
+                            <h3 class="member-name">Кандзи Тацуми</h3>
+                            <div class="persona-toggle">
+                                <button class="persona-btn active" data-form="initial">初期</button>
+                                <button class="persona-btn" data-form="evolved">覚醒</button>
+                            </div>
+                            <div class="persona-display">
+                                <div class="persona-name initial active">Такэ-Микадзути</div>
+                                <div class="persona-name evolved">Рокутэн Мао</div>
+                            </div>
+                            <p class="member-desc">Бывший хулиган с репутацией драчуна, втайне увлекающийся шитьём. Наносит сокрушительный физический урон молниями.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tarot-card" data-member="5">
+                    <div class="tarot-border">
+                        <div class="tarot-content">
+                            <div class="arcana-badge">VI • THE LOVERS</div>
+                            <h3 class="member-name">Рисэ Кудзикава</h3>
+                            <div class="persona-toggle">
+                                <button class="persona-btn active" data-form="initial">初期</button>
+                                <button class="persona-btn" data-form="evolved">覚醒</button>
+                            </div>
+                            <div class="persona-display">
+                                <div class="persona-name initial active">Химико</div>
+                                <div class="persona-name evolved">Кандзэон</div>
+                            </div>
+                            <p class="member-desc">Бывшая айдол, искавшая истинную себя. Навигатор команды, сканирует врагов и усиливает союзников.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tarot-card" data-member="6">
+                    <div class="tarot-border">
+                        <div class="tarot-content">
+                            <div class="arcana-badge">XVII • THE STAR</div>
+                            <h3 class="member-name">Тедди</h3>
+                            <div class="persona-toggle">
+                                <button class="persona-btn active" data-form="initial">初期</button>
+                                <button class="persona-btn" data-form="evolved">覚醒</button>
+                            </div>
+                            <div class="persona-display">
+                                <div class="persona-name initial active">Кинтоки-Додзи</div>
+                                <div class="persona-name evolved">Камуй</div>
+                            </div>
+                            <p class="member-desc">Загадочное существо из Телевизионного мира, принявшее человеческий облик. Владеет ледяной магией и исцелением.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tarot-card" data-member="7">
+                    <div class="tarot-border">
+                        <div class="tarot-content">
+                            <div class="arcana-badge">X • THE FORTUNE</div>
+                            <h3 class="member-name">Наото Сироганэ</h3>
+                            <div class="persona-toggle">
+                                <button class="persona-btn active" data-form="initial">初期</button>
+                                <button class="persona-btn" data-form="evolved">覚醒</button>
+                            </div>
+                            <div class="persona-display">
+                                <div class="persona-name initial active">Сукуна-Хикона</div>
+                                <div class="persona-name evolved">Ямато-Такэру</div>
+                            </div>
+                            <p class="member-desc">Молодой талантливый детектив, работающий с полицией. Использует револьвер, световые и тёмные заклинания и мгновенные убийства.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="weather" class="weather-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Прогноз на Инабу</h2>
+                <div class="tv-frame"></div>
+            </div>
+            
+            <div class="weather-widget">
+                <div class="weather-mode-toggle">
+                    <button class="mode-btn active" data-mode="real">
+                        <i data-lucide="sun"></i>
+                        Реальный мир
+                    </button>
+                    <button class="mode-btn" data-mode="midnight">
+                        <i data-lucide="tv"></i>
+                        Полуночный канал
+                    </button>
+                </div>
+                
+                <div class="weather-display real active">
+                    <div class="weather-icon-large">
+                        <i data-lucide="cloud-sun"></i>
+                    </div>
+                    <div class="weather-info">
+                        <div class="weather-temp">23°C</div>
+                        <div class="weather-condition">Переменная облачность</div>
+                        <div class="weather-date">Четверг, 29 ноября 2026</div>
+                    </div>
+                    <div class="weather-forecast">
+                        <div class="forecast-day">
+                            <div class="forecast-date">Пт</div>
+                            <i data-lucide="sun"></i>
+                            <div class="forecast-temp">25°</div>
+                        </div>
+                        <div class="forecast-day">
+                            <div class="forecast-date">Сб</div>
+                            <i data-lucide="cloud-rain"></i>
+                            <div class="forecast-temp">19°</div>
+                        </div>
+                        <div class="forecast-day">
+                            <div class="forecast-date">Вс</div>
+                            <i data-lucide="cloud"></i>
+                            <div class="forecast-temp">21°</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="weather-display midnight">
+                    <div class="midnight-warning">
+                        <i data-lucide="alert-triangle"></i>
+                        <h3>ВНИМАНИЕ: ГУСТОЙ ТУМАН</h3>
+                    </div>
+                    <div class="fog-status">
+                        <div class="fog-level">
+                            <div class="fog-bar">
+                                <div class="fog-fill"></div>
+                            </div>
+                            <div class="fog-label">Плотность тумана: КРИТИЧЕСКАЯ</div>
+                        </div>
+                        <p class="fog-warning">Жертва, не принявшая свою Тень, погибнет при наступлении густого тумана. Investigation Team должна завершить спасательную операцию до конца следующего дождливого дня.</p>
+                        <div class="time-limit">
+                            <i data-lucide="timer"></i>
+                            <span>Оставшееся время: 2 дня до тумана</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz" class="quiz-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Какая твоя Аркана в Инабе?</h2>
+                <div class="tv-frame"></div>
+            </div>
+            
+            <div class="quiz-widget">
+                <div class="quiz-question active" data-question="0">
+                    <h3>Ты впервые оказываешься в Телевизионном мире. Что сделаешь?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-arcana="fool" data-next="1">
+                            <i data-lucide="compass"></i>
+                            Немедленно начну исследовать, несмотря на опасность
+                        </button>
+                        <button class="quiz-option" data-arcana="priestess" data-next="1">
+                            <i data-lucide="book-open"></i>
+                            Сначала изучу окружение и составлю план
+                        </button>
+                        <button class="quiz-option" data-arcana="emperor" data-next="1">
+                            <i data-lucide="shield"></i>
+                            Займу оборонительную позицию и оценю угрозы
+                        </button>
+                        <button class="quiz-option" data-arcana="lovers" data-next="1">
+                            <i data-lucide="users"></i>
+                            Убеждусь, что все в безопасности
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="quiz-question" data-question="1">
+                    <h3>Перед тобой появляется твоя Тень. Как отреагируешь?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-arcana="chariot" data-next="2">
+                            <i data-lucide="zap"></i>
+                            Атакую без промедления — она угроза!
+                        </button>
+                        <button class="quiz-option" data-arcana="magician" data-next="2">
+                            <i data-lucide="lightbulb"></i>
+                            Попытаюсь разобраться, что она символизирует
+                        </button>
+                        <button class="quiz-option" data-arcana="fortune" data-next="2">
+                            <i data-lucide="search"></i>
+                            Проанализирую её слова на предмет истины
+                        </button>
+                        <button class="quiz-option" data-arcana="star" data-next="2">
+                            <i data-lucide="heart"></i>
+                            Откровенно обсужу свои чувства и страхи
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="quiz-question" data-question="2">
+                    <h3>В команде возник конфликт. Какова твоя роль?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-arcana="priestess" data-result="true">
+                            <i data-lucide="scale"></i>
+                            Выслушаю обе стороны и найду компромисс
+                        </button>
+                        <button class="quiz-option" data-arcana="fool" data-result="true">
+                            <i data-lucide="smile"></i>
+                            Подниму настроение и сфокусирую на общей цели
+                        </button>
+                        <button class="quiz-option" data-arcana="emperor" data-result="true">
+                            <i data-lucide="gavel"></i>
+                            Приму решение как лидер, даже если оно жёсткое
+                        </button>
+                        <button class="quiz-option" data-arcana="magician" data-result="true">
+                            <i data-lucide="puzzle"></i>
+                            Найду креативное решение, устраивающее всех
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="quiz-result">
+                    <div class="result-arcana">
+                        <div class="result-icon"></div>
+                        <h3 class="result-name"></h3>
+                        <p class="result-desc"></p>
+                        <button class="quiz-restart">
+                            <i data-lucide="rotate-ccw"></i>
+                            Пройти снова
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="timeline" class="timeline-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Хронология релизов</h2>
+                <div class="tv-frame"></div>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2008</div>
+                    <div class="timeline-content">
+                        <div class="timeline-platform">PlayStation 2</div>
+                        <h3>Shin Megami Tensei: Persona 4</h3>
+                        <p>Оригинальный релиз для PS2 в Японии (10 июля) и Северной Америке (9 декабря). Критический и коммерческий успех, ставший культовой классикой JRPG.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">2012</div>
+                    <div class="timeline-content">
+                        <div class="timeline-platform">PlayStation Vita</div>
+                        <h3>Persona 4 Golden</h3>
+                        <p>Расширенное издание для PS Vita с новыми Social Links (Мари, Адачи), дополнительной концовкой, третьим семестром, новыми локациями, Персонами, костюмами и улучшенной графикой. Релиз в Японии (14 июня) и на Западе (20 ноября).</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">2020</div>
+                    <div class="timeline-content">
+                        <div class="timeline-platform">PC (Steam)</div>
+                        <h3>Persona 4 Golden на ПК</h3>
+                        <p>Неожиданный портирование на Steam (13 июня) с поддержкой высоких разрешений, безлимитного FPS и достижениями. Мгновенно стал бестселлером, превзойдя ожидания Atlus.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">2023</div>
+                    <div class="timeline-content">
+                        <div class="timeline-platform">Multi-platform</div>
+                        <h3>Современные консоли</h3>
+                        <p>Релиз на PlayStation 4, Xbox One, Xbox Series X|S и Nintendo Switch (19 января). Persona 4 Golden теперь доступна на всех основных платформах, позволяя новому поколению игроков открыть для себя приключения в Инабе.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>Фан-проект, посвящённый Persona 4 Golden</p>
+                <p>© ATLUS / SEGA. Все права на персонажей, сюжет и визуальный стиль принадлежат правообладателям.</p>
+                <p>Создано с любовью к Investigation Team</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
