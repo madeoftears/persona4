@@ -1,7 +1,6 @@
 gsap.registerPlugin(ScrollTrigger);
 
 document.addEventListener('DOMContentLoaded', () => {
-    initHeroCanvas();
     initRadar('inaBaRadar', false);
     initRadar('midnightRadar', true);
     initAnimations();
@@ -11,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
     initClueBoard();
     initMidnightMode();
+    initDossier();
     initAudio();
     if (window.lucide) lucide.createIcons();
 });
@@ -97,185 +97,6 @@ function initAudio() {
     document.querySelectorAll('.story-card, .tarot-card, .location-card').forEach(card => {
         card.addEventListener('pointerenter', () => AudioFX.nav());
     });
-}
-
-/* ============================================================
-   HERO CANVAS — old CRT television effect
-   ============================================================ */
-function initHeroCanvas() {
-    const canvas = document.getElementById('heroCanvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-
-    let W, H, dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    function resize() {
-        W = canvas.clientWidth;
-        H = canvas.clientHeight;
-        canvas.width = W * dpr;
-        canvas.height = H * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resize();
-    window.addEventListener('resize', resize);
-
-    const squares = [];
-    const SQ = 130;
-    for (let i = 0; i < SQ; i++) {
-        squares.push({
-            x: Math.random(),
-            y: Math.random(),
-            size: 6 + Math.random() * 34,
-            speed: 0.15 + Math.random() * 0.6,
-            drift: (Math.random() - 0.5) * 0.3,
-            rot: Math.random() * Math.PI,
-            spin: (Math.random() - 0.5) * 0.02,
-            alpha: 0.08 + Math.random() * 0.35
-        });
-    }
-
-    let t = 0;
-
-    function drawSMPTE(y) {
-        const colors = ['#0000FF', '#FF00FF', '#00FFFF', '#00FF00', '#FFE600', '#FF0000', '#0D0D10'];
-        const barH = 42;
-        const w = W / colors.length;
-        colors.forEach((c, i) => {
-            ctx.fillStyle = c;
-            ctx.fillRect(i * w, y, w + 1, barH);
-        });
-    }
-
-    function drawSilhouette(cx, cy, s) {
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.scale(s, s);
-        ctx.fillStyle = 'rgba(13, 13, 16, 0.92)';
-        ctx.strokeStyle = '#FFE600';
-        ctx.lineWidth = 3;
-
-        ctx.beginPath();
-        ctx.arc(0, -150, 46, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(-52, -108);
-        ctx.lineTo(52, -108);
-        ctx.lineTo(70, 30);
-        ctx.lineTo(-70, 30);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(-52, -104);
-        ctx.quadraticCurveTo(0, -80, 52, -104);
-        ctx.lineTo(60, -20);
-        ctx.quadraticCurveTo(0, 0, -60, -20);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(-60, 24);
-        ctx.lineTo(60, 24);
-        ctx.lineTo(84, 150);
-        ctx.lineTo(24, 150);
-        ctx.lineTo(0, 30);
-        ctx.lineTo(-24, 150);
-        ctx.lineTo(-84, 150);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = '#FFE600';
-        ctx.beginPath();
-        ctx.moveTo(-40, -168);
-        ctx.lineTo(40, -168);
-        ctx.lineTo(34, -140);
-        ctx.lineTo(-34, -140);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = '#0D0D10';
-        ctx.fillRect(-34, -166, 68, 14);
-
-        ctx.strokeStyle = '#FFE600';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(0, 2);
-        ctx.lineTo(0, -4);
-        ctx.stroke();
-
-        const pulse = 0.6 + 0.4 * Math.sin(t * 3);
-        ctx.globalAlpha = pulse;
-        ctx.beginPath();
-        ctx.arc(0, 0, 100, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(255, 230, 0, 0.25)';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.globalAlpha = 1;
-
-        ctx.restore();
-    }
-
-    function frame() {
-        t += 0.016;
-        ctx.clearRect(0, 0, W, H);
-
-        const grad = ctx.createRadialGradient(W / 2, H / 2, 60, W / 2, H / 2, Math.max(W, H) * 0.7);
-        grad.addColorStop(0, '#1a1a1f');
-        grad.addColorStop(1, '#050506');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, W, H);
-
-        squares.forEach(sq => {
-            sq.y -= sq.speed * 0.004;
-            sq.x += sq.drift * 0.004;
-            sq.rot += sq.spin;
-            if (sq.y < -0.1) { sq.y = 1.1; sq.x = Math.random(); }
-            if (sq.x < -0.1) sq.x = 1.1;
-            if (sq.x > 1.1) sq.x = -0.1;
-
-            ctx.save();
-            ctx.translate(sq.x * W, sq.y * H);
-            ctx.rotate(sq.rot);
-            ctx.globalAlpha = sq.alpha;
-            ctx.fillStyle = '#FFE600';
-            ctx.fillRect(-sq.size / 2, -sq.size / 2, sq.size, sq.size);
-            ctx.strokeStyle = 'rgba(255, 230, 0, 0.9)';
-            ctx.lineWidth = 1.5;
-            ctx.strokeRect(-sq.size / 2, -sq.size / 2, sq.size, sq.size);
-            ctx.restore();
-        });
-        ctx.globalAlpha = 1;
-
-        const sScale = Math.min(W, H) / 620;
-        drawSilhouette(W * 0.5, H * 0.58, sScale);
-
-        drawSMPTE(0);
-        drawSMPTE(H - 42);
-
-        const rollY = (t * 90) % (H + 120) - 60;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.045)';
-        ctx.fillRect(0, rollY, W, 70);
-
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.12)';
-        for (let y = 0; y < H; y += 4) {
-            ctx.fillRect(0, y, W, 2);
-        }
-
-        ctx.globalAlpha = 0.5;
-        ctx.fillStyle = 'rgba(255, 0, 0, 0.5)';
-        ctx.fillRect((Math.random() - 0.5) * 6, 0, W, 3);
-        ctx.fillStyle = 'rgba(0, 255, 255, 0.5)';
-        ctx.fillRect((Math.random() - 0.5) * 6, 0, W, 3);
-        ctx.globalAlpha = 1;
-
-        requestAnimationFrame(frame);
-    }
-    frame();
 }
 
 /* ============================================================
@@ -414,18 +235,36 @@ function initRadar(id, midnight) {
    SCROLL ANIMATIONS
    ============================================================ */
 function initAnimations() {
-    gsap.from('.hero-logo', {
-        duration: 1.4,
+    gsap.from('.hero-panel', {
+        duration: 1,
         opacity: 0,
-        scale: 0.7,
+        x: -60,
         ease: 'power3.out'
     });
 
-    gsap.from('.hero-tagline', {
-        duration: 1,
+    gsap.from('.hero-figure', {
+        duration: 1.1,
         opacity: 0,
-        y: 30,
+        y: 70,
+        stagger: 0.1,
+        delay: 0.15,
+        ease: 'power3.out'
+    });
+
+    gsap.from('.hero-widget', {
+        duration: 0.8,
+        opacity: 0,
+        y: 24,
         delay: 0.6,
+        ease: 'power2.out'
+    });
+
+    gsap.from('.hero-actions .hero-btn', {
+        duration: 0.8,
+        opacity: 0,
+        y: 24,
+        stagger: 0.12,
+        delay: 0.75,
         ease: 'power2.out'
     });
 
@@ -797,5 +636,248 @@ function initMidnightMode() {
             buffer = '';
             open();
         }
+    });
+}
+
+/* ============================================================
+   CHARACTER DOSSIER — Persona 4 status-screen pop-up
+   ============================================================ */
+const DOSSIER_DATA = [
+    {
+        name: 'Ю Наруками',
+        img: 'img/yu.png',
+        arcana: 'Шут · The Fool',
+        code: 'CASE-00 // WILD CARD',
+        sub: 'Аркана: Шут · Стихия: Альмиghty / универсал',
+        stats: [
+            { k: 'Роль', v: 'Лидер отряда · универсал' },
+            { k: 'Стихия', v: 'Almighty · все стихии' },
+            { k: 'Оружие', v: 'Двуручные мечи' },
+            { k: 'Отряд', v: 'Расследование Инабы' }
+        ],
+        history: 'Весной 2011 года Ю переехал из большого города в тихий Инабу на год — к дяде-детективу Рётаро Додзиме и маленькой двоюродной сестре Нанако. Спокойная провинциальная жизнь рухнула, когда город захлестнула череда загадочных убийств, а выключенный телевизор в полночь начал показывать лица жертв. Вместе с Ёсукэ, Тиэ и Юкико Ю проник в ТВ-мир, пробудил Персону и создал отряд расследования, чтобы спасать людей до наступления тумана. Как «дикая карта» (Wild Card) он носит в себе множество Персон и объединяет всех, кому нужна помощь.',
+        shadow: 'Тень была и у Ю, но он не стал её отрицать. Столкнувшись с ней в жёлтом тумане, он честно принял собственные слабости и правду о себе вместо бегства — именно поэтому Идзанаги встал на его сторону. Его урок: настоящая сила рождается не из отрицания себя, а из честного принятия.',
+        personas: [
+            { label: 'Начальная', name: 'Идзанаги', desc: 'Бог-первопредок и бог творения из японской мифологии. Персона типа Шут ведёт Ю в первых боях, повелевает молнией (Дзио), а также владеет физической и универсальной магией. Символ начала пути и пробуждённого «я».' },
+            { label: 'Пробуждённая', name: 'Идзанаги-но-Оками', desc: 'Высшая форма Персоны Ю, обретаемая лишь при достижении истины и максимальных связей с людьми. Владеет мощнейшей универсальной магией «Бессчётные истины» и служит свидетельством того, что герой прошёл свой путь до конца.' }
+        ],
+        quote: 'Ты — это я… а я — это ты.'
+    },
+    {
+        name: 'Ёсукэ Ханамура',
+        img: 'img/yosuke.png',
+        arcana: 'Маг · The Magician',
+        code: 'CASE-01 // WIND',
+        sub: 'Аркана: Маг · Стихия: Ветер',
+        stats: [
+            { k: 'Роль', v: 'Быстрый боец · поддержка' },
+            { k: 'Стихия', v: 'Ветер (Гару)' },
+            { k: 'Оружие', v: 'Парные клинки' },
+            { k: 'Отряд', v: 'Расследование Инабы' }
+        ],
+        history: 'Ёсукэ — сын менеджера сети «Дзюнес», переехавший в Инабу против своей воли. Он чувствует себя чужаком в провинции, скучает по городу и злится, что горожане винят его семью в разорении мелких лавок. Именно Ёсукэ первым идёт за Ю в ТВ-мир. Смерть Саки Кониси, в которую он был влюблён, становится его личной болью и толкает на поиски убийцы.',
+        shadow: 'Тень Ёсукэ обнажила то, что он прятал: скуку, зависть к Ю и желание быть в центре внимания, готовность играть в героя ради острых ощущений. Отрицая Тень, он едва не погиб. Приняв её, Ёсукэ признал, что пришёл сюда и ради собственных чувств, и ради желания помочь, — и обрёл Дзирайю.',
+        personas: [
+            { label: 'Начальная', name: 'Дзирайя', desc: 'Легендарный ниндзя из мифов, ловкий боец и наставник. Персона ветра: атакует стихией Гару, ускоряется и поддерживает союзников. Воплощение юношеской дерзости и мечты о геройстве.' },
+            { label: 'Пробуждённая', name: 'Сусаноо', desc: 'Бог бури, победитель дракона Ямата-но-Ороти. Даёт Ёсукэ мощный ветер и повышенную скорость. Символ взросления и настоящей, а не показной храбрости.' }
+        ],
+        quote: 'Не переживай, партнёр — я всегда прикрою твою спину!'
+    },
+    {
+        name: 'Юкико Амаги',
+        img: 'img/yukiko.png',
+        arcana: 'Верховная Жрица · The Priestess',
+        code: 'CASE-02 // FIRE',
+        sub: 'Аркана: Верховная Жрица · Стихия: Огонь',
+        stats: [
+            { k: 'Роль', v: 'Магический дамагер · лекарь' },
+            { k: 'Стихия', v: 'Огонь (Аги)' },
+            { k: 'Оружие', v: 'Боевые веера' },
+            { k: 'Отряд', v: 'Расследование Инабы' }
+        ],
+        history: 'Юкико — наследница семейной гостиницы «Амаги», местная красавица и образцовая дочь. За этим идеалом скрывается девушка, уставшая от чужих ожиданий: она не хочет управлять гостиницей, мечтает о собственной жизни, но боится разочаровать семью. В начале истории её похищает убийца и сбрасывает в ТВ-мир, где друзья приходят ей на помощь.',
+        shadow: 'Тень Юкико явилась в образе «птицы в клетке», мечтающей, чтобы её похитил рыцарь и увёз прочь от ненавистной судьбы. Она кричала, что Юкико жаждет лишь быть спасённой и не хочет решать ничего сама. Признав это, Юкико выбрала собственный путь — и пробудила Конохану Сакуя.',
+        personas: [
+            { label: 'Начальная', name: 'Конохана Сакуя', desc: 'Дева, дочь священной горы Фудзи и символ цветущей вишни. Персона огня: владеет Аги и целительной магией. Олицетворяет красоту, хрупкость и скрытую за ними силу.' },
+            { label: 'Пробуждённая', name: 'Аматэрасу', desc: 'Богиня солнца и прародительница императорского рода. Даёт Юкико испепеляющий огонь и мощное исцеление. Символ того, что она сама стала источником света и решимости.' }
+        ],
+        quote: 'Я больше не позволю решать за меня — это моя жизнь!'
+    },
+    {
+        name: 'Тиэ Сатонака',
+        img: 'img/chie.png',
+        arcana: 'Колесница · The Chariot',
+        code: 'CASE-03 // ICE',
+        sub: 'Аркана: Колесница · Стихия: Лёд',
+        stats: [
+            { k: 'Роль', v: 'Физический боец · скорость' },
+            { k: 'Стихия', v: 'Лёд (Буфу)' },
+            { k: 'Оружие', v: 'Боевые боты и перчатки' },
+            { k: 'Отряд', v: 'Расследование Инабы' }
+        ],
+        history: 'Тиэ — одноклассница Ю, жизнерадостная и вспыльчивая любительница кунг-фу и мяса. Она лучшая подруга Юкико и готова защищать её ценой всего. За боевым задором прячется неуверенность: Тиэ боится, что её считают «своим парнем», а не девушкой, и что без Юкико она никому не нужна. Когда убийца похищает Юкико, Тиэ первой бросается в ТВ-мир.',
+        shadow: 'Тень Тиэ кричала, что она лишь трусиха, подпевающая сильным, а дружба с Юкико была для неё способом держать подругу при себе. Тиэ пришлось признать свои эгоистичные и ревнивые чувства. Приняв Тень, она поняла: настоящая связь не требует контроля, — и пробудила Томоэ.',
+        personas: [
+            { label: 'Начальная', name: 'Томоэ', desc: 'Легендарная женщина-воин и наставница в боевых искусствах. Персона льда: владеет Буфу, сочетая магию холода с сокрушительными ударами ног. Символ упорства и прямоты.' },
+            { label: 'Пробуждённая', name: 'Судзука Гонгэн', desc: 'Богиня-покровительница воинов. Усиливает лёд и физическую мощь Тиэ. Воплощение зрелой силы, которая больше не прячется за показной бравадой.' }
+        ],
+        quote: 'Я не отступлю! Я защищу всех, кто мне дорог!'
+    },
+    {
+        name: 'Кандзи Тацуми',
+        img: 'img/kanji.png',
+        arcana: 'Император · The Emperor',
+        code: 'CASE-04 // LIGHTNING',
+        sub: 'Аркана: Император · Стихия: Электричество',
+        stats: [
+            { k: 'Роль', v: 'Танк · физическая мощь' },
+            { k: 'Стихия', v: 'Электричество (Дзио)' },
+            { k: 'Оружие', v: 'Тяжёлые кувалды' },
+            { k: 'Отряд', v: 'Расследование Инабы' }
+        ],
+        history: 'Кандзи — грозный старшеклассник из семьи владельцев тканевой лавки «Тацуми». Город боится его, считая хулиганом, который сбивает байкеров. На самом деле Кандзи стыдится своей внешней грубости и тайно любит милое: шьёт, мастерит и вяжет. Его смущают собственная нежность и смятение в чувствах, из-за чего он отчаянно защищает свою «мужскую» репутацию.',
+        shadow: 'Тень Кандзи — гротескная карикатура, кричавшая, что ему нет места среди «нормальных» и что он одновременно грубиян и ранимое существо. Кандзи пришлось признать своё настоящее «я» и перестать его стыдиться. Приняв Тень, он обрёл Такэ-Микадзути.',
+        personas: [
+            { label: 'Начальная', name: 'Такэ-Микадзути', desc: 'Громовой бог и спутник богини войны. Персона электричества: бьёт Дзио и тяжёлыми физическими атаками. Воплощение безграничной решимости и силы.' },
+            { label: 'Пробуждённая', name: 'Рокутэн Мао', desc: 'Демон-царь шестого неба. Усиливает молнию и физическую мощь Кандзи. Символ того, что его сила теперь служит защите, а не устрашению.' }
+        ],
+        quote: 'Я — это я! И мне не стыдно за то, кто я есть!'
+    },
+    {
+        name: 'Рисэ Кудзикава',
+        img: 'img/rise.png',
+        arcana: 'Влюблённые · The Lovers',
+        code: 'CASE-05 // SUPPORT',
+        sub: 'Аркана: Влюблённые · Стихия: Поддержка',
+        stats: [
+            { k: 'Роль', v: 'Навигатор · поддержка' },
+            { k: 'Стихия', v: 'Поддержка (анализ и лечение)' },
+            { k: 'Оружие', v: 'Сканирование и анализ' },
+            { k: 'Отряд', v: 'Расследование Инабы' }
+        ],
+        history: 'Рисэ — известная японская идол «Ризетт», вернувшаяся в родную Инабу, чтобы отдохнуть и помочь в семейной лавке тофу. Её мучает разрыв между сценическим образом и настоящей, «скучной» собой: она боится, что без сцены и поклонников она никто. Убийца похищает её, и она едва не погибает, отказавшись принять свою Тень.',
+        shadow: 'Тень Рисэ приняла облик вульгарной, насмешливой «Ризетт», которая издевалась над хозяйкой и обвиняла её в том, что та видит в фанатах лишь инструмент, а на сцену пришла ради собственной славы. Друзья спасают Рисэ, и она признаёт правду — это открывает ей путь к Химико.',
+        personas: [
+            { label: 'Начальная', name: 'Химико', desc: 'Древняя шаманка-жрица, обладающая даром предвидения. Персона поддержки: анализирует врагов, лечит союзников и направляет отряд в бою. Символ чуткости и интуиции.' },
+            { label: 'Пробуждённая', name: 'Кандзэон', desc: 'Бодхисаттва милосердия, слышащая все молитвы мира. Даёт Рисэ ещё более сильную поддержку и защиту. Воплощение искренней, а не показной любви к людям.' }
+        ],
+        quote: 'Я хочу, чтобы меня любили такой, какая я есть — а не только на сцене!'
+    },
+    {
+        name: 'Тедди',
+        img: 'img/teddie.png',
+        arcana: 'Звезда · The Star',
+        code: 'CASE-06 // ICE',
+        sub: 'Аркана: Звезда · Стихия: Лёд',
+        stats: [
+            { k: 'Роль', v: 'Боец · лекарь' },
+            { k: 'Стихия', v: 'Лёд (Буфу)' },
+            { k: 'Оружие', v: 'Острые когти' },
+            { k: 'Отряд', v: 'Расследование Инабы' }
+        ],
+        history: 'Тедди — загадочный обитатель ТВ-мира, поначалу пустая оболочка-Тень без собственного «я». Он находит отряд расследования, провожает друзей по каналам и постепенно обретает личность. Тедди помогает спасать жертв, а вскоре сам становится полноправным бойцом. Его главная боль — он не человек и не знает, существует ли на самом деле.',
+        shadow: 'Тень Тедди — его собственное «ничто»: пустая форма кричала, что он лишь искусственная подделка без души и будущего. Столкнувшись с этой пустотой и приняв её, Тедди понял, что реальность — не в теле, а в связях с другими, — и пробудил Кинтоки-Додзи.',
+        personas: [
+            { label: 'Начальная', name: 'Кинтоки-Додзи', desc: 'Легендарный мальчик-богатырь с медвежьей силой. Персона льда: бьёт Буфу и лечит союзников. Воплощение детской искренности и желания быть нужным.' },
+            { label: 'Пробуждённая', name: 'Камуй', desc: 'Верховный айнский бог-творец земли. Усиливает лёд и целительство Тедди. Символ того, что он вырос из «пустой оболочки» в настоящую личность.' }
+        ],
+        quote: 'Я не пустой! Я существую — потому что у меня есть друзья!'
+    },
+    {
+        name: 'Наото Сироганэ',
+        img: 'img/naoto.png',
+        arcana: 'Фортуна · The Fortune',
+        code: 'CASE-07 // LIGHT-DARK',
+        sub: 'Аркана: Фортуна · Стихия: Свет / Тьма',
+        stats: [
+            { k: 'Роль', v: 'Снайпер · аналитик' },
+            { k: 'Стихия', v: 'Свет (Хама) и Тьма (Мудо)' },
+            { k: 'Оружие', v: 'Пистолеты' },
+            { k: 'Отряд', v: 'Расследование Инабы' }
+        ],
+        history: 'Наото — юный гений-детектив, «принц сыска», приехавший в Инабу раскрыть дело о серийных убийствах. За мальчишеским обликом скрывается девушка: чтобы её всерьёз принимали в мужской профессии, она годами выдаёт себя за юношу. Наото болезненно воспринимает, что её не признают из-за возраста и пола, и хочет доказать свою состоятельность любой ценой.',
+        shadow: 'Тень Наото высмеивала её как «ребёнка, играющего в детектива», которому не хватает лишь куклы и одобрения взрослых. Она вскрыла тайное желание Наото, чтобы её опекали и принимали такой, какая она есть. Приняв свою Тень, Наото обрела Сукуна-Хикону.',
+        personas: [
+            { label: 'Начальная', name: 'Сукуна-Хикона', desc: 'Бог-карлик, помощник божеств и мастер целительства. Персона света и тьмы: владеет Хама и Мудо, мгновенно уничтожая врагов. Олицетворяет острый ум и скрытую глубину.' },
+            { label: 'Пробуждённая', name: 'Ямато-Такэру', desc: 'Принц-герой и победитель чудовищ. Усиливает свет, тьму и универсальную магию Наото. Символ взрослой уверенности и признанной гениальности.' }
+        ],
+        quote: 'Истина не знает возраста — я докажу это делом!'
+    }
+];
+
+function initDossier() {
+    const overlay = document.getElementById('dossierOverlay');
+    if (!overlay) return;
+
+    const closeBtn = document.getElementById('dossierClose');
+    const img = document.getElementById('dossierImg');
+    const arcana = document.getElementById('dossierArcana');
+    const code = document.getElementById('dossierCode');
+    const name = document.getElementById('dossierName');
+    const sub = document.getElementById('dossierSub');
+    const stats = document.getElementById('dossierStats');
+    const history = document.getElementById('dossierHistory');
+    const shadow = document.getElementById('dossierShadow');
+    const personas = document.getElementById('dossierPersonas');
+    const quote = document.getElementById('dossierQuote');
+
+    function render(d) {
+        img.src = d.img;
+        img.alt = d.name + ' — досье персонажа';
+        arcana.textContent = d.arcana;
+        code.textContent = d.code;
+        name.textContent = d.name;
+        sub.textContent = d.sub;
+        history.textContent = d.history;
+        shadow.textContent = d.shadow;
+        quote.textContent = d.quote;
+
+        stats.innerHTML = d.stats
+            .map(s => `<div class="dossier-stat"><b>${s.k}</b> ${s.v}</div>`)
+            .join('');
+
+        personas.innerHTML = d.personas
+            .map(p => `
+                <div class="dossier-persona">
+                    <span class="p-label">${p.label}</span>
+                    <h5>${p.name}</h5>
+                    <p>${p.desc}</p>
+                </div>`)
+            .join('');
+    }
+
+    function open(member) {
+        const d = DOSSIER_DATA[member];
+        if (!d) return;
+        render(d);
+        overlay.classList.add('open');
+        AudioFX.confirm();
+        gsap.from('.dossier-panel', {
+            duration: 0.5,
+            opacity: 0,
+            y: 40,
+            scale: 0.96,
+            ease: 'back.out(1.4)'
+        });
+        if (window.lucide) lucide.createIcons();
+    }
+
+    function close() {
+        if (!overlay.classList.contains('open')) return;
+        overlay.classList.remove('open');
+        AudioFX.nav();
+    }
+
+    document.querySelectorAll('.tarot-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+            if (e.target.closest('.persona-btn')) return;
+            open(parseInt(card.getAttribute('data-member'), 10));
+        });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', close);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) close();
     });
 }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Persona 4 Golden — База данных отряда расследования</title>
+    <title>PERSONA 4 GOLDEN — АРХИВ ИНАБЫ 2011</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,17 +20,38 @@
     <div class="smpte-bars"></div>
     
     <section class="hero-screen">
-        <canvas id="heroCanvas"></canvas>
-        <div class="hero-content">
-            <div class="hero-logo">
-                <div class="logo-line">PERSONA</div>
-                <div class="logo-number">4</div>
-                <div class="logo-golden">GOLDEN</div>
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-halftone" aria-hidden="true"></div>
+
+        <div class="hero-collage" aria-hidden="true">
+            <img class="hero-figure fig-yosuke" src="img/yosuke.png" alt="" loading="eager" decoding="async">
+            <img class="hero-figure fig-chie" src="img/chie.png" alt="" loading="eager" decoding="async">
+            <img class="hero-figure fig-yukiko" src="img/yukiko.png" alt="" loading="eager" decoding="async">
+            <img class="hero-figure fig-naoto" src="img/naoto.png" alt="" loading="eager" decoding="async">
+            <img class="hero-figure fig-yu" src="img/yu.png" alt="Ю Наруками — главный герой архива Инабы" loading="eager" decoding="async">
+        </div>
+
+        <div class="hero-panel">
+            <div class="hero-kicker"><span class="kicker-dot"></span>INABA CASE FILE // 2011</div>
+
+            <h1 class="hero-heading">
+                <span class="hh-persona">PERSONA</span>
+                <span class="hh-row">
+                    <span class="hh-four">4</span>
+                    <span class="hh-golden">GOLDEN</span>
+                </span>
+                <span class="hh-sub">АРХИВ ИНАБЫ 2011</span>
+            </h1>
+
+            <div class="hero-widget">
+                <span class="widget-live"><i data-lucide="radio"></i></span>
+                <span class="widget-text">11 АПРЕЛЯ • ДОЖДЬ / ТУМАН 00:00</span>
             </div>
-            <div class="hero-tagline">БАЗА ДАННЫХ ОТРЯДА РАССЛЕДОВАНИЯ</div>
-            <div class="scroll-indicator">
-                <i data-lucide="chevron-down"></i>
-                <span>ПРОКРУТИ ВНИЗ</span>
+
+            <div class="hero-actions">
+                <a href="#inaba" class="hero-btn hero-btn-primary"><i data-lucide="tv"></i>ВОЙТИ В ТВ-МИР</a>
+                <a href="#team" class="hero-btn hero-btn-ghost"><i data-lucide="file-search"></i>ДОСЬЕ КОМАНДЫ</a>
             </div>
         </div>
     </section>
@@ -579,6 +600,44 @@
                 <li><span>Подсказка 5</span> Настоящая концовка Golden открывается только в третьем семестре. Не спеши прощаться с Инабой.</li>
             </ul>
             <p class="midnight-foot">Код активации: нажми <b>00:00</b> или набери на клавиатуре <b>0000</b> в любой момент.</p>
+        </div>
+    </div>
+
+    <div class="dossier-overlay" id="dossierOverlay" role="dialog" aria-modal="true" aria-label="Досье персонажа">
+        <div class="dossier-panel">
+            <button class="dossier-close" id="dossierClose" aria-label="Закрыть досье"><i data-lucide="x"></i></button>
+
+            <aside class="dossier-art">
+                <div class="dossier-art-frame">
+                    <img id="dossierImg" src="" alt="" decoding="async">
+                </div>
+                <div class="dossier-arcana" id="dossierArcana"></div>
+                <div class="dossier-code" id="dossierCode"></div>
+            </aside>
+
+            <div class="dossier-body">
+                <div class="dossier-head">
+                    <div class="dossier-kicker">ДОСЬЕ ПЕРСОНАЖА // INABA CASE FILE</div>
+                    <h3 id="dossierName"></h3>
+                    <div class="dossier-sub" id="dossierSub"></div>
+                </div>
+
+                <div class="dossier-stats" id="dossierStats"></div>
+
+                <div class="dossier-block">
+                    <h4>История в Инабе</h4>
+                    <p id="dossierHistory"></p>
+                </div>
+
+                <div class="dossier-block dossier-shadow">
+                    <h4>Тень и внутренний конфликт</h4>
+                    <p id="dossierShadow"></p>
+                </div>
+
+                <div class="dossier-personas" id="dossierPersonas"></div>
+
+                <div class="dossier-quote" id="dossierQuote"></div>
+            </div>
         </div>
     </div>
 
