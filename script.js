@@ -112,6 +112,10 @@ function initRadar(id, midnight) {
     canvas.height = size * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    const staticOnly = reduceMotion || isMobile;
+
     const cx = size / 2, cy = size / 2, R = size / 2 - 6;
     let angle = 0;
     const blips = [];
@@ -197,7 +201,7 @@ function initRadar(id, midnight) {
             ctx.fill();
         });
 
-        if (midnight) {
+        if (midnight && !staticOnly) {
             for (let i = 0; i < 3; i++) {
                 const fa = performance.now() * 0.0006 + i * 2.1;
                 const fx = cx + Math.cos(fa) * R * (0.3 + i * 0.2);
@@ -224,11 +228,48 @@ function initRadar(id, midnight) {
         ctx.fillText('S', cx - 3, cy + R - 6);
         ctx.fillText('E', cx + R - 12, cy + 3);
         ctx.fillText('W', cx - R + 6, cy + 3);
-
-        requestAnimationFrame(frame);
     }
 
-    frame();
+    if (staticOnly) {
+        frame();
+        return;
+    }
+
+    let rafId = 0;
+    let running = true;
+    let visible = true;
+
+    function loop() {
+        if (!running) return;
+        frame();
+        rafId = requestAnimationFrame(loop);
+    }
+
+    function start() {
+        if (running) return;
+        running = true;
+        rafId = requestAnimationFrame(loop);
+    }
+
+    function stop() {
+        running = false;
+        cancelAnimationFrame(rafId);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop();
+        else if (visible) start();
+    });
+
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+            visible = entries[0].isIntersecting;
+            if (visible && !document.hidden) start();
+            else stop();
+        }, { threshold: 0 }).observe(canvas);
+    }
+
+    loop();
 }
 
 /* ============================================================
@@ -317,6 +358,9 @@ function initAnimations() {
    TAROT 3D TILT + PERSONA TOGGLE
    ============================================================ */
 function initTarotCards() {
+    const canTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+        && window.innerWidth > 768;
+
     document.querySelectorAll('.tarot-card').forEach(card => {
         const buttons = card.querySelectorAll('.persona-btn');
         const personaNames = card.querySelectorAll('.persona-name');
@@ -332,6 +376,8 @@ function initTarotCards() {
                 });
             });
         });
+
+        if (!canTilt) return;
 
         card.addEventListener('mousemove', (e) => {
             const rect = card.getBoundingClientRect();
@@ -496,9 +542,11 @@ function initClueBoard() {
     let selected = null;
 
     function center(card) {
+        const r = card.getBoundingClientRect();
+        const br = board.getBoundingClientRect();
         return {
-            x: card.offsetLeft + card.offsetWidth / 2,
-            y: card.offsetTop + card.offsetHeight / 2
+            x: r.left - br.left + r.width / 2,
+            y: r.top - br.top + r.height / 2
         };
     }
 
@@ -551,12 +599,15 @@ function initClueBoard() {
 
     cards.forEach(card => {
         let startX = 0, startY = 0, originX = 0, originY = 0;
+        let lastDx = 0, lastDy = 0;
         let dragging = false, moved = false;
 
         card.addEventListener('pointerdown', (e) => {
             if (e.button !== 0) return;
             dragging = true;
             moved = false;
+            lastDx = 0;
+            lastDy = 0;
             startX = e.clientX;
             startY = e.clientY;
             originX = card.offsetLeft;
@@ -571,24 +622,29 @@ function initClueBoard() {
             const dy = e.clientY - startY;
             if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
             const rect = board.getBoundingClientRect();
-            let nx = Math.max(0, Math.min(originX + dx, rect.width - card.offsetWidth));
-            let ny = Math.max(0, Math.min(originY + dy, rect.height - card.offsetHeight));
-            card.style.left = nx + 'px';
-            card.style.top = ny + 'px';
+            const nx = Math.max(0, Math.min(originX + dx, rect.width - card.offsetWidth));
+            const ny = Math.max(0, Math.min(originY + dy, rect.height - card.offsetHeight));
+            lastDx = nx - originX;
+            lastDy = ny - originY;
+            card.style.transform = `translate3d(${lastDx}px, ${lastDy}px, 0)`;
             draw();
         });
 
-        card.addEventListener('pointerup', () => {
+        function finish(commit) {
             if (!dragging) return;
             dragging = false;
             card.classList.remove('dragging');
-            if (!moved) toggleLink(card);
-        });
+            if (commit && moved) {
+                card.style.left = (originX + lastDx) + 'px';
+                card.style.top = (originY + lastDy) + 'px';
+            }
+            card.style.transform = '';
+            draw();
+            if (commit && !moved) toggleLink(card);
+        }
 
-        card.addEventListener('pointercancel', () => {
-            dragging = false;
-            card.classList.remove('dragging');
-        });
+        card.addEventListener('pointerup', () => finish(true));
+        card.addEventListener('pointercancel', () => finish(false));
     });
 
     if (resetBtn) {
